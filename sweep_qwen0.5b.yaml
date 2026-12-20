@@ -1,0 +1,23 @@
+# Efficiency vs quality study on a GPU: python scripts/run_experiments.py --sweep configs/sweep_qwen0.5b.yaml
+base_config: configs/lora_qwen0.5b.yaml
+output_root: outputs/sweep_qwen0.5b
+evaluate_base: true
+variants:
+  - name: lora_r2_attn
+    overrides: {lora.r: 2, lora.alpha: 4, lora.target_modules: [q_proj, v_proj]}
+  - name: lora_r8_attn
+    overrides: {lora.r: 8, lora.alpha: 16, lora.target_modules: [q_proj, k_proj, v_proj, o_proj]}
+  - name: lora_r8_all
+    overrides: {lora.r: 8, lora.alpha: 16}
+  - name: lora_r16_all
+    overrides: {lora.r: 16, lora.alpha: 32}
+  - name: lora_r64_all
+    overrides: {lora.r: 64, lora.alpha: 128}
+  - name: lora_r16_all_scratch
+    overrides: {lora.impl: scratch}
+  - name: qlora_r16_all
+    overrides: {model.load_in_4bit: true, model.gradient_checkpointing: true}
+  - name: lora_r16_all_gradckpt
+    overrides: {model.gradient_checkpointing: true}
+  - name: full_finetune
+    overrides: {lora.enabled: false, train.lr: 2.0e-5, train.weight_decay: 0.01}

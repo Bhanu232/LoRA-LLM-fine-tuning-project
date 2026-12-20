@@ -1,0 +1,15 @@
+# Same study, CPU-sized, on the tiny local model.
+base_config: configs/smoke_test.yaml
+output_root: outputs/sweep_smoke
+evaluate_base: true
+variants:
+  - name: lora_r2_attn
+    overrides: {lora.r: 2, lora.alpha: 4, lora.target_modules: [q_proj, v_proj]}
+  - name: lora_r8_all
+    overrides: {lora.r: 8, lora.alpha: 16}
+  - name: lora_r32_all
+    overrides: {lora.r: 32, lora.alpha: 64}
+  - name: lora_r8_all_scratch
+    overrides: {lora.r: 8, lora.alpha: 16, lora.impl: scratch}
+  - name: full_finetune
+    overrides: {lora.enabled: false, train.lr: 1.0e-3}

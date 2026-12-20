@@ -1,0 +1,11 @@
+# Full fine-tuning baseline: every weight trainable, fp32 master weights + autocast.
+base: lora_qwen0.5b.yaml
+name: full_ft_qwen0.5b
+lora:
+  enabled: false
+model:
+  gradient_checkpointing: true
+train:
+  output_dir: outputs/full_ft_qwen0.5b
+  lr: 2.0e-5
+  weight_decay: 0.01

@@ -1,0 +1,23 @@
+# CPU-friendly end-to-end run on the tiny locally built model (scripts/make_tiny_model.py).
+base: lora_qwen0.5b.yaml
+name: smoke_test
+model:
+  name_or_path: models/tiny-llama
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.0
+train:
+  output_dir: outputs/smoke_test
+  epochs: 3
+  batch_size: 16
+  grad_accum: 1
+  lr: 3.0e-3
+  eval_every: 100
+  log_every: 25
+data:
+  max_train_samples: 1000
+  max_eval_samples: 100
+eval:
+  batch_size: 64
+  latency_samples: 30

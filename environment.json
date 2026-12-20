@@ -1,0 +1,10 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.27.1",
+  "peft": "0.22.0",
+  "numpy": "2.5.3",
+  "cuda_available": false,
+  "git_commit": null
+}

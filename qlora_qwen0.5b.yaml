@@ -1,0 +1,8 @@
+# QLoRA: frozen base quantised to 4-bit NF4, LoRA adapters trained in higher precision.
+base: lora_qwen0.5b.yaml
+name: qlora_qwen0.5b
+model:
+  load_in_4bit: true
+  gradient_checkpointing: true
+train:
+  output_dir: outputs/qlora_qwen0.5b

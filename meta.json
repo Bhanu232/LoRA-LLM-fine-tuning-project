@@ -1,0 +1,18 @@
+{
+  "task_type": "classification",
+  "labels": [
+    "billing",
+    "technical_issue",
+    "account_access",
+    "shipping",
+    "product_question"
+  ],
+  "notes": "test split: ~50% of examples use phrasing templates held out from training",
+  "name": "support_tickets",
+  "seed": 0,
+  "sizes": {
+    "train": 2000,
+    "validation": 200,
+    "test": 400
+  }
+}

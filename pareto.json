@@ -1,0 +1,17 @@
+{
+  "quality_metric": "accuracy",
+  "pareto_trainable_params_vs_quality": [
+    "lora_r2_attn",
+    "lora_r8_all_scratch",
+    "full_finetune"
+  ],
+  "pareto_train_memory_vs_quality": [
+    "lora_r2_attn",
+    "full_finetune"
+  ],
+  "pareto_train_time_vs_quality": [
+    "lora_r2_attn",
+    "lora_r8_all_scratch",
+    "full_finetune"
+  ]
+}

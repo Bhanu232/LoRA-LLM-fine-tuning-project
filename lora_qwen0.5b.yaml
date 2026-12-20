@@ -1,0 +1,34 @@
+# LoRA on Qwen2.5-0.5B-Instruct for support-ticket classification. Fits a single 8 GB GPU.
+name: lora_qwen0.5b
+model:
+  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: auto                 # bf16 on Ampere+, fp16 on older GPUs, fp32 on CPU
+  gradient_checkpointing: false
+lora:
+  enabled: true
+  impl: peft                  # or "scratch" for the from-scratch implementation
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+data:
+  dataset_dir: data/support_tickets
+  max_seq_len: 256
+  template: alpaca
+  mask_prompt: true
+train:
+  output_dir: outputs/lora_qwen0.5b
+  epochs: 1
+  batch_size: 8
+  grad_accum: 2
+  lr: 2.0e-4
+  warmup_ratio: 0.05
+  scheduler: cosine
+  eval_every: 50
+  log_every: 10
+  seed: 42
+eval:
+  split: test
+  max_new_tokens: 8
+  batch_size: 32
+  latency_samples: 50

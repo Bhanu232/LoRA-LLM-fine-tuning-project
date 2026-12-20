@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-ft"
+version = "1.0.0"
+description = "Parameter-efficient fine-tuning (LoRA / QLoRA) of open-source LLMs with PyTorch and Hugging Face"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "transformers>=4.56", "peft>=0.13", "accelerate>=0.34", "safetensors",
+                "tokenizers", "numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+hub = ["datasets>=2.20"]
+qlora = ["bitsandbytes>=0.43"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

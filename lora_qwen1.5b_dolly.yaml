@@ -1,0 +1,19 @@
+# Open-ended instruction following on databricks-dolly-15k (scored with ROUGE-L / token F1).
+base: lora_qwen0.5b.yaml
+name: lora_qwen1.5b_dolly
+model:
+  name_or_path: Qwen/Qwen2.5-1.5B
+  gradient_checkpointing: true
+data:
+  dataset_dir: data/dolly
+  max_seq_len: 768
+train:
+  output_dir: outputs/lora_qwen1.5b_dolly
+  batch_size: 4
+  grad_accum: 8
+  eval_every: 100
+eval:
+  max_new_tokens: 256
+  batch_size: 8
+  max_samples: 300
+  latency_samples: 20
